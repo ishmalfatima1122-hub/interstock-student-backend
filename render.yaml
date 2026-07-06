@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: interstock-student-backend
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: 10000
+      # The values below are secrets — set them in the Render dashboard
+      # (Environment tab), NOT in this file.
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: EMAIL_USER
+        sync: false
+      - key: EMAIL_PASS
+        sync: false
+      # Cross-service URLs — set after the other services are live.
+      - key: FRONTEND_URL
+        sync: false          # Student frontend (Vercel) URL
+      - key: TEACHER_API_URL
+        sync: false          # Teacher backend URL + /api
+      - key: ML_SERVICE_URL
+        sync: false          # ML service (Render) URL
